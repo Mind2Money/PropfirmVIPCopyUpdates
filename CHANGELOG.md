@@ -1,5 +1,85 @@
 # 更新日志 · Changelog
 
+## v1.8.0 (2026-10-29)
+
+## 简体中文
+
+🎉 冒险岛复制软件 VIP Copy 更新至 **v1.8.0**！
+
+🛠️ **问题修复**
+✅ 跟单 OSO 的止盈止损不再被误撤：同一合约上有两组 OSO、其中一组入场先成交时，跟随账户已成交那组的止盈止损曾被当作“超出持仓的退出单”撤掉（日志 `exit-capacity`）。现在每组 OSO 的止盈止损分开计算，未激活的保护单不占用另一组的额度；依据不足时保留保护单，不发撤单。⚠️ 尚未在真实 Demo 上复现验证
+✅ 主账户不开 ATM、手动挂出的反向止盈（或止损）不同步到跟随账户的问题已修复：跟随账户的成交台账错开后按券商持仓自动校准（`risk-ledger-realigned`），之前卡住的止盈止损和平仓同步随之恢复
+✅ 隔夜持仓的止盈止损不同步的问题已修复：跨交易日后按账户实际持仓核实，新的止盈止损以隔夜数量为上限复制；核实不了时等待并在日志中说明原因
+✅ 连接短暂未同步、查询超时或限流时，主单不再直接记为漏单：重连后仍在挂的主单会重新跟单，查询失败会重试
+✅ 跟单引擎内部处理出错时，不再断开连接或删除已保存的登录
+✅ 结果未知的下单：连续两份完整快照都确认券商没有收到时，才用新请求重新跟单，绝不原样重发
+
+🆕 **新功能**
+🏷️ **账户名称备注**：在账户页给账户起本地备注名，可搜索，不影响券商名称、下单身份和跟单绑定
+👥 跟单组表的成员行标出「主账户」「跟随账户」身份
+🎨 **新增 WinUI 3（Fluent）主题**：在 `data/config.json` 写入 `{"skin": "fluent"}` 开启；Material Design 3 主题已移除，旧设置自动回到海岛皮肤
+💻 **笔记本高缩放适配**：窗口按所在屏幕的工作区调整大小，放不下时整页滚动，对话框按钮始终可见
+
+🧪 **默认关闭的功能**（在 `data/config.json` 中开启）
+🔌 `mt5.enabled`：本机 MT5 EA 与 Tradovate 双向跟单，必须逐条配置合约、手数和价格映射（见 `docs/mt5.md`）
+🌐 `vest.enabled`：实验性 Vest 网页连接，仅完成模拟验证（见 `docs/vest.md`）
+🔁 `reverseCopy.enabled`：双账户反向跟单（一主一从，买卖方向反向，止盈止损互换）
+📝 MT5、Vest 合约映射改为逐条表单填写
+
+🚧 **开发中**
+「手动下单」页仍在开发，默认隐藏；在 `data/config.json` 写入 `"showManualOrders": true` 可提前试用（图表、合约选择、自选行情、连续合约、带止盈止损的下单和拖动改单）。隐藏时，当前组的「请求记录」「全平任务」在跟单组页的页签里。
+
+⬆️ **如何更新**
+1️⃣ 软件内打开「设置 → 关于与更新」，点「检查更新」→「前往下载」
+2️⃣ 关闭软件，用新 EXE 替换原目录里的旧 EXE，**保留 data 文件夹**（建议先备份），连接、跟单组和设置都会保留
+3️⃣ 重新打开后，跟单组处于停止状态，需要手动启动
+
+🔒 **隐私**：除连接的交易平台、版本更新检查和你自己开启的微信推送外，软件不向外发送数据。开启推送后，推送内容（账户名、合约、价格等）会经过并保存在 Server酱 的服务器上。
+
+📋 使用中遇到 bug，请到「冒险岛 DC - 复制软件频道」反馈。感谢 Mind2Money 完成开发 🙏
+📥 下载地址：https://propfirmvip.com/vipcopy
+
+⚠️ **免责声明**：本软件在运行过程中可能因网络不稳定或硬件问题而出错，复制到多个账户会同时放大盈利和亏损。网络中断、订单延迟、拒绝或部分成交、平台变化和程序缺陷都可能使跟随账户与主账户不一致，监控全部账户仍是使用者的责任。
+
+## English
+
+🎉 冒险岛 VIP Copy (PropFirmVIP Tradovate) is now **v1.8.0**!
+
+🛠️ **Fixes**
+✅ An OSO copy's target and stop are no longer cancelled by mistake: with two OSOs on one contract and one entry filled first, the follower's target and stop of the filled one could be cancelled as exits beyond the position (logged `exit-capacity`). Each OSO's target and stop now count separately, inactive legs take nothing from another OSO, and without enough evidence the protection stays. ⚠️ Not yet reproduced on a real Demo account
+✅ Fixed targets (or stops) the leader placed by hand without an ATM not being copied: a follower's drifted execution ledger now realigns to the broker position (`risk-ledger-realigned`), releasing the targets, stops and flat-sync closes that waited behind it
+✅ Fixed targets and stops of positions carried overnight not being copied: carried positions are verified from the account, and new targets and stops are capped by the carried quantity; when that cannot be verified they wait and the log says why
+✅ A connection briefly out of sync, a lookup timeout or a rate limit no longer marks a leader order as missed: still-working leader orders are copied after the reconnect, and failed lookups are retried
+✅ An internal error in the copy engine no longer ends the connection or removes the saved login
+✅ A placement with an unknown outcome is copied again with a fresh request only after two complete snapshots show the broker never received it; it is never resent as it was
+
+🆕 **New**
+🏷️ **Account name notes**: give an account a local display name on the Accounts page; searchable, without changing broker names, order routing or copy bindings
+👥 Member rows of the copy-group table show "Leader" / "Follower"
+🎨 **New WinUI 3 (Fluent) theme**: turn it on with `{"skin": "fluent"}` in `data/config.json`; the Material Design 3 theme is removed and its saved setting falls back to the island skin
+💻 **Laptop scaling**: windows fit the work area of their screen, pages scroll instead of being cut off, and dialog buttons stay visible
+
+🧪 **Off by default** (enable in `data/config.json`)
+🔌 `mt5.enabled`: a local MT5 EA copying to and from Tradovate, with mandatory contract, lot and price mappings (see `docs/mt5.md`)
+🌐 `vest.enabled`: an experimental Vest web connection, verified in simulation only (see `docs/vest.md`)
+🔁 `reverseCopy.enabled`: two-account reverse copying (one leader, one follower; directions inverted, targets and stops swapped)
+📝 MT5 and Vest contract mappings are now filled in field by field
+
+🚧 **In development**
+The Manual orders page is still being developed and is hidden by default; `"showManualOrders": true` in `data/config.json` shows it for early testing (chart, contract picker, watchlist, continuous contracts, orders with TP/SL and drag-to-modify). While it is hidden, the current group's Request history and Flatten tasks are tabs of the group page.
+
+⬆️ **How to update**
+1️⃣ In the app, open Settings → About & updates, then Check for updates → Open download
+2️⃣ Close the app and replace the old EXE with the new one in the same folder, **keeping the data folder** (back it up first); connections, groups and settings are kept
+3️⃣ After the restart, copy groups stay stopped until you start them
+
+🔒 **Privacy**: apart from the trading platforms you connect, the update check and the WeChat pushes you turn on yourself, the app sends no data anywhere. With pushes on, their content (account names, contracts, prices) passes through and is stored on Server酱's servers.
+
+📋 Report bugs in the 冒险岛 Discord copy-software channel. Thanks to Mind2Money for building it 🙏
+📥 Download: https://propfirmvip.com/vipcopy
+
+⚠️ **Disclaimer**: network or hardware problems can make the software fail, and copying to several accounts magnifies gains and losses alike. Network interruptions, delayed, rejected or partly filled orders, platform changes and program defects can leave followers out of step with the leader; monitoring every account remains the user's responsibility.
+
 ## v1.7.0 (2026-10-24)
 
 ## 简体中文
