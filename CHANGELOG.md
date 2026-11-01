@@ -1,5 +1,69 @@
 # 更新日志 · Changelog
 
+## v1.8.1 (2026-11-01)
+
+## 简体中文
+
+🎉 冒险岛复制软件 VIP Copy 更新至 **v1.8.1**！
+
+🛠️ **问题修复**
+✅ 部分账户提供方把 Demo 迁到自己的服务器后，网页登录成功却连不上 Tradovate 的问题已修复：程序按 Tradovate 登录回复指定的服务器交易和读取行情，与 Tradovate 网页端一致
+✅ 同步平仓更可靠：券商回报先后不一、分几次平仓、撤单时恰好成交、主账户还挂着下一笔入场单时，跟随账户都能正确平仓，不再漏平、误报拦截或停下；任意成员可发起的跟单组同样修复
+✅ 平仓时不再留下没有保护的持仓：主账户先撤止盈止损再平仓时，跟随账户的止盈止损保留到自己平仓完成；市价平仓途中其他止盈止损等它，不会变成反向持仓
+✅ NinjaTrader 这类分开下单的止损和止盈，在跟随账户上作为一组 OCO 复制，只会成交其中一条
+✅ 止盈止损不再漏跟或卡住：与入场单同批到达、多笔入场部分平仓后、旧止盈止损暂时保留、止损止盈配不成对时均已修复
+✅ 跟单更快：主账户撤单、改单同时发给所有跟随账户；组全平同时处理所有账户和合约；平仓后紧接着的新开仓不再被卡约 5 秒
+✅ 实盘上撤单、平仓最多核对 30 秒才判为“结果未知”；仍挂着的入场限价单不再被当作旧信号漏跟；改单被拒的复制单在来源订单结束时照常撤掉
+
+🆕 **新功能**
+✅ 跟单被对冲拦截或日盈亏上限锁定时，发出允许的最大数量（例：持仓 1 时要卖 2，只卖 1 平到 0），其余部分记日志、不补发；手动下单、Webhook、Pine 仍整单拒绝
+🧾 导出的日志更详细：券商回报顺序、每次核对和请求的耗时、同步平仓被拦截的原因，以及登录后连接失败的具体网络原因（不含令牌），连接页的错误提示也会显示原因
+
+⚠️ 以上跟单修复只在模拟环境验证（含随机行情的跟单模拟），尚未在真实 Demo 上复现
+
+⬆️ **如何更新**
+1️⃣ 软件内打开「设置 → 关于与更新」，点「检查更新」→「前往下载」
+2️⃣ 关闭软件，用新 EXE 替换原目录里的旧 EXE，**保留 data 文件夹**（建议先备份），连接、跟单组和设置都会保留
+3️⃣ 重新打开后，跟单组处于停止状态，需要手动启动
+
+🔒 **隐私**：除连接的交易平台、版本更新检查和你自己开启的微信推送外，软件不向外发送数据。开启推送后，推送内容（账户名、合约、价格等）会经过并保存在 Server酱 的服务器上。
+
+📋 使用中遇到 bug，请到「冒险岛 DC - 复制软件频道」反馈。感谢 Mind2Money 完成开发 🙏
+📥 下载地址：https://propfirmvip.com/vipcopy
+
+⚠️ **免责声明**：本软件在运行过程中可能因网络不稳定或硬件问题而出错，复制到多个账户会同时放大盈利和亏损。网络中断、订单延迟、拒绝或部分成交、平台变化和程序缺陷都可能使跟随账户与主账户不一致，监控全部账户仍是使用者的责任。
+
+## English
+
+🎉 冒险岛 VIP Copy (PropFirmVIP Tradovate) is now **v1.8.1**!
+
+🛠️ **Fixes**
+✅ Fixed browser logins that succeeded but never connected to Tradovate after an account provider moved its Demo to servers of its own: the app trades and reads market data on the servers Tradovate's login reply names, as Tradovate's web trader does
+✅ More reliable flat sync: when broker reports arrive out of order, a position is closed in parts, an order fills just as it is cancelled, or the leader still has its next entry resting, followers now close correctly instead of missing the close, being held by mistake or stopping; groups where any member can originate get the same fixes
+✅ Closing no longer leaves a position unprotected: when the leader cancels its target and stop before closing, followers keep theirs until their own close is done, and while a market close is on its way other targets and stops wait for it, so a follower is never reversed
+✅ NinjaTrader-style stop and target orders placed separately are copied to followers as one OCO, so only one of them can fill
+✅ Targets and stops are no longer missed or stuck when they arrive in the same batch as their entry, after part of a multi-entry position closes, while an old target or stop is briefly kept, or when a stop and target do not pair
+✅ Faster copying: leader cancels and changes reach all followers at once; group flatten works on all accounts and contracts at once; a new entry right after a close is no longer held for about 5 seconds
+✅ On live accounts a cancel or close is checked for up to 30 seconds before it counts as "unknown"; a leader limit entry that still rests is no longer skipped as an old signal; a copy whose change was refused is still cancelled when its source order ends
+
+🆕 **New**
+✅ A copy refused by the hedge guard or a daily-limit lock sends the largest allowed quantity (holding 1 and asked to sell 2, it sells 1 to flat); the rest is logged and never sent later. Manual orders, Webhook and Pine are still refused whole
+🧾 More detailed exported logs: the order of broker reports, how long each check and request took, why a flat sync was held, and the exact network reason when a connection fails after login (never tokens); the Connections page error shows the reason too
+
+⚠️ The copy fixes above are verified in simulation only (including randomized market-driven copy runs), not yet reproduced on a real Demo account
+
+⬆️ **How to update**
+1️⃣ In the app, open Settings → About & updates, then Check for updates → Open download
+2️⃣ Close the app and replace the old EXE with the new one in the same folder, **keeping the data folder** (back it up first); connections, groups and settings are kept
+3️⃣ After the restart, copy groups stay stopped until you start them
+
+🔒 **Privacy**: apart from the trading platforms you connect, the update check and the WeChat pushes you turn on yourself, the app sends no data anywhere. With pushes on, their content (account names, contracts, prices) passes through and is stored on Server酱's servers.
+
+📋 Report bugs in the 冒险岛 Discord copy-software channel. Thanks to Mind2Money for building it 🙏
+📥 Download: https://propfirmvip.com/vipcopy
+
+⚠️ **Disclaimer**: network or hardware problems can make the software fail, and copying to several accounts magnifies gains and losses alike. Network interruptions, delayed, rejected or partly filled orders, platform changes and program defects can leave followers out of step with the leader; monitoring every account remains the user's responsibility.
+
 ## v1.8.0 (2026-10-29)
 
 ## 简体中文
