@@ -1,5 +1,51 @@
 # 更新日志 · Changelog
 
+## v1.8.2 (2026-11-02)
+
+## 简体中文
+
+🎉 冒险岛复制软件 VIP Copy 更新至 **v1.8.2**！
+
+🛠️ **问题修复**
+✅ 修复主账户入场尚未成交时，分批回报的 ATM 止盈子单被当作独立订单发送到跟随账户的问题
+✅ 修复组内全平时，撤销入场单连带取消保护单后报“确认失效”、并中断其他账户撤单的问题；已结束订单不再重复撤销，单个步骤失败保留记录并继续处理其他步骤
+
+⚠️ 以上修复已通过模拟环境验证，尚未在真实 Demo 或实盘账户验证
+
+⬆️ **如何更新**
+1️⃣ 软件内打开「设置 → 关于与更新」，点「检查更新」→「前往下载」
+2️⃣ 关闭软件，用新 EXE 替换原目录里的旧 EXE，**保留 data 文件夹**（建议先备份），连接、跟单组和设置都会保留
+3️⃣ 重新打开后，跟单组处于停止状态，需要手动启动
+
+🔒 **隐私**：除连接的交易平台、版本更新检查和你自己开启的微信推送外，软件不向外发送数据。开启推送后，推送内容（账户名、合约、价格等）会经过并保存在 Server酱 的服务器上。
+
+📋 使用中遇到 bug，请到「冒险岛 DC - 复制软件频道」反馈。感谢 Mind2Money 完成开发 🙏
+📥 下载地址：https://propfirmvip.com/vipcopy
+
+⚠️ **免责声明**：本软件在运行过程中可能因网络不稳定或硬件问题而出错，复制到多个账户会同时放大盈利和亏损。网络中断、订单延迟、拒绝或部分成交、平台变化和程序缺陷都可能使跟随账户与主账户不一致，监控全部账户仍是使用者的责任。
+
+## English
+
+🎉 冒险岛 VIP Copy (PropFirmVIP Tradovate) is now **v1.8.2**!
+
+🛠️ **Fixes**
+✅ Fixed an ATM target reported in stages being copied as an independent order before the leader entry filled
+✅ Fixed group flatten reporting an invalid confirmation and interrupting other accounts when cancelling an entry also cancelled its protection; ended orders need no extra cancel, and an individual step failure is recorded while the other steps continue
+
+⚠️ These fixes have passed simulation checks; they have not yet been verified on a real Demo or live account
+
+⬆️ **How to update**
+1️⃣ In the app, open Settings → About & updates, then Check for updates → Open download
+2️⃣ Close the app and replace the old EXE with the new one in the same folder, **keeping the data folder** (back it up first); connections, groups and settings are kept
+3️⃣ After the restart, copy groups stay stopped until you start them
+
+🔒 **Privacy**: apart from the trading platforms you connect, the update check and the WeChat pushes you turn on yourself, the app sends no data anywhere. With pushes on, their content (account names, contracts, prices) passes through and is stored on Server酱's servers.
+
+📋 Report bugs in the 冒险岛 Discord copy-software channel. Thanks to Mind2Money for building it 🙏
+📥 Download: https://propfirmvip.com/vipcopy
+
+⚠️ **Disclaimer**: network or hardware problems can make the software fail, and copying to several accounts magnifies gains and losses alike. Network interruptions, delayed, rejected or partly filled orders, platform changes and program defects can leave followers out of step with the leader; monitoring every account remains the user's responsibility.
+
 ## v1.8.1 (2026-11-01)
 
 ## 简体中文
