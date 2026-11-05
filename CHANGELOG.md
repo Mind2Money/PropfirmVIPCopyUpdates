@@ -1,5 +1,71 @@
 # 更新日志 · Changelog
 
+## v2.0.0 (2026-11-05)
+
+## 简体中文
+
+🎉 冒险岛复制软件 VIP Copy 更新至 **v2.0.0**！全新的跨平台桌面程序，首次支持 macOS。
+
+🆕 **全新桌面程序**
+✅ 桌面程序改为跨平台版本，同时支持 Windows（x64）和 Apple Silicon 芯片的 macOS，页面、文字和操作与之前一致
+✅ 窗口可以随意调整大小，页面自动适配，小窗口不再整体缩小显示
+✅ Windows 版改为 zip 包，解压后运行其中的 `PropFirmVIP-Tradovate.exe`；解压到旧版 exe 所在文件夹时继续使用原来的 `data` 数据；macOS 版为 dmg 安装包
+⚠️ macOS 版尚未在真实 Mac 上用真实账户验证（钥匙串、网页登录、系统通知、行情）；此版本未经 Apple 公证，第一次打开需在「系统设置 → 隐私与安全性」中选择「仍要打开」
+
+🛠️ **连接修复**
+✅ 券商服务器在连接时返回 5xx 错误，不再要求重新登录，程序会自动重试（行情和图表连接同样处理）
+✅ 账户快照较慢时最多等待 60 秒，不再中途放弃后重新请求
+⚠️ 以上修复已通过模拟环境验证，尚未在真实 Demo 或实盘账户验证
+
+🆕 **日志**
+🧾 日盈亏上限自动平仓后，日志记下平仓成交价，并与触发时的报价对比；行情连接的中断与恢复（含中断时长）、券商拒绝提供行情的合约也写入日志（不推送微信）
+🧾 账户数据连接每种失败卡在哪一步、原因是什么，以及每次账户快照的耗时和大小，都写入日志，便于分清是网络问题还是券商问题
+
+⬆️ **如何更新**
+1️⃣ 软件内打开「设置 → 关于与更新」，点「检查更新」→「前往下载」
+2️⃣ Windows：关闭软件，把 zip 解压到旧版 EXE 所在的文件夹（已是 zip 版的，解压到上次解压的位置），运行解压出的 `PropFirmVIP-Tradovate` 文件夹里的 `PropFirmVIP-Tradovate.exe`。**保留 data 文件夹**（建议先备份），连接、跟单组和设置都会保留
+3️⃣ macOS：打开 dmg，把程序拖入「应用程序」
+4️⃣ 重新打开后，跟单组处于停止状态，需要手动启动
+
+🔒 **隐私**：除连接的交易平台、版本更新检查和你自己开启的微信推送外，软件不向外发送数据。开启推送后，推送内容（账户名、合约、价格等）会经过并保存在 Server酱 的服务器上。
+
+📋 使用中遇到 bug，请到「冒险岛 DC - 复制软件频道」反馈。感谢 Mind2Money 完成开发 🙏
+📥 下载地址：https://propfirmvip.com/vipcopy
+
+⚠️ **免责声明**：本软件在运行过程中可能因网络不稳定或硬件问题而出错，复制到多个账户会同时放大盈利和亏损。网络中断、订单延迟、拒绝或部分成交、平台变化和程序缺陷都可能使跟随账户与主账户不一致，监控全部账户仍是使用者的责任。
+
+## English
+
+🎉 冒险岛 VIP Copy (PropFirmVIP Tradovate) is now **v2.0.0**! A new cross-platform desktop app, on macOS for the first time.
+
+🆕 **New desktop app**
+✅ The desktop app is now cross-platform, for Windows x64 and Apple Silicon macOS, with the same pages, wording and actions as before
+✅ Windows can be resized freely and pages adapt; small windows no longer shrink the whole layout
+✅ Windows downloads are now a zip: extract it and run `PropFirmVIP-Tradovate.exe` inside; extracted into the old exe's folder it keeps using that `data`; macOS installs from a dmg
+⚠️ The macOS version has not yet been verified on a real Mac with real accounts (Keychain, browser login, system notifications, market data); this build is not notarized by Apple, so allow its first launch under System Settings → Privacy & Security → Open Anyway
+
+🛠️ **Connection fixes**
+✅ A 5xx error from the broker's server while connecting no longer asks for a new login; the app retries by itself, on quote and chart connections too
+✅ A slow account snapshot is waited for up to 60 seconds instead of being abandoned and requested again
+⚠️ These fixes have passed simulation checks; they have not yet been verified on a real Demo or live account
+
+🆕 **Log**
+🧾 After a daily-limit automatic close, the log records the close's fill prices against the quote that triggered it; quote stream outages and recoveries (with their length) and contracts the broker refuses to quote are logged too (no WeChat push)
+🧾 The log records where and why each kind of account stream connection failure happened, and each account snapshot's wait and size, to tell network problems from broker problems
+
+⬆️ **How to update**
+1️⃣ In the app, open Settings → About & updates, then Check for updates → Open download
+2️⃣ Windows: close the app, extract the zip into the old EXE's folder (with a zip version already, where you extracted it last time) and run `PropFirmVIP-Tradovate.exe` in the `PropFirmVIP-Tradovate` folder it creates. **Keep the data folder** (back it up first); connections, groups and settings are kept
+3️⃣ macOS: open the dmg and move the app to Applications
+4️⃣ After the restart, copy groups stay stopped until you start them
+
+🔒 **Privacy**: apart from the trading platforms you connect, the update check and the WeChat pushes you turn on yourself, the app sends no data anywhere. With pushes on, their content (account names, contracts, prices) passes through and is stored on Server酱's servers.
+
+📋 Report bugs in the 冒险岛 Discord copy-software channel. Thanks to Mind2Money for building it 🙏
+📥 Download: https://propfirmvip.com/vipcopy
+
+⚠️ **Disclaimer**: network or hardware problems can make the software fail, and copying to several accounts magnifies gains and losses alike. Network interruptions, delayed, rejected or partly filled orders, platform changes and program defects can leave followers out of step with the leader; monitoring every account remains the user's responsibility.
+
 ## v1.8.2 (2026-11-02)
 
 ## 简体中文
