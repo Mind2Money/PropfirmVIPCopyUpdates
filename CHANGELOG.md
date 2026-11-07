@@ -1,5 +1,131 @@
 # 更新日志 · Changelog
 
+## v2.1.0 (2026-11-07)
+
+## 简体中文
+
+🎉 冒险岛复制软件 VIP Copy 更新至 **v2.1.0**！这份日志汇总自 v1.8.2 以来的全部更新（含 v2.0.0）。
+
+🚨 **特别提醒：Rithmic 跟单没有经过任何真实测试，请谨慎使用**
+⚠️ 下单、改单、撤单、平仓和仓位同步从未在真实 Rithmic 账户上运行过，只在程序自带的模拟环境里跑过；真实账户上只试过 Paper Trading 的登录和资金读取
+⚠️ 可能漏单、错单或平不掉仓。不要直接用于实盘、考试或资金账户；确需试用时先用 Rithmic Test 或 Paper Trading 小手数核对，并全程盯住账户
+
+🆕 **全新桌面程序**
+✅ 程序改为跨平台版本，支持 Windows（x64）和 Apple Silicon 芯片的 macOS，页面、文字和操作与之前一致；窗口可以随意调整大小，页面自动适配
+✅ Windows 版改为 zip 包，解压后运行其中的 `PropFirmVIP-Tradovate.exe`；解压到旧版 exe 所在文件夹时继续使用原来的 `data` 数据；macOS 版为 dmg 安装包
+✅ 交易引擎由 Node.js 重写为 Kotlin，程序不再包含 Node.js，功能、操作和 `data` 数据不变
+⚠️ 新引擎内存占用由约 85 MB 增加到约 155 MB，单次跟单事件的处理时间约为原来的两倍（中位数约 4 毫秒）
+⚠️ macOS 版尚未在真实 Mac 上用真实账户验证（新引擎、钥匙串、网页登录、系统通知、行情）；此版本未经 Apple 公证，第一次打开需在「系统设置 → 隐私与安全性」中选择「仍要打开」
+
+🆕 **一键更新**
+✅ 「设置 → 关于与更新」发现新版本后点「立即更新」：软件自动下载、核对、替换程序文件并重启，`data` 文件夹保持不变；有跟单组运行、实盘授权或全平任务时不能更新
+⚠️ 这个版本本身仍要手动下载一次，之后的版本才能一键更新；macOS 的一键更新尚未在真实 Mac 上验证
+
+🆕 **Rithmic 跟单（见上方特别提醒）**
+✅ 新增 Rithmic 连接：选择环境，填写用户名和密码后直接登录，账户可与 Tradovate 账户混在同一个跟单组；密码可选择在本机加密保存
+✅ 合约按同名自动对应（如 MESZ6 对应 MESZ2026）；市价、限价、止损单、带止盈止损的入场单、改单、撤单和平仓都会跟单
+⚠️ 暂不提供图表、自选列表、Pine 行情和每日盈亏上限；独立 OCO 下单与挂单括号腿的单独撤销会被拒绝
+
+🆕 **Vest 跟单（实验性）**
+✅ 新增 Vest 网页连接：在独立窗口正常登录，一次列出全部账户，账户之间可以互相跟单，所有品种自动跟单，不用设置
+✅ 分两种模式：纯净 Vest 打开原版网页，由本程序跟单；BetterVest 打开加载 better-vest 扩展的窗口，由扩展跟单，程序只显示账户
+⚠️ 跟单期间必须保持登录窗口运行；Vest 账户不受“每单最多合约数”限制，主账户的大单会全量复制；不能与 Tradovate、Rithmic 账户同组；手动下单、Webhook、图表、自选列表和每日限额不可用
+⚠️ Vest 官方文档写明 Funded、Evaluation 和 Live 账户不提供 API 交易；开仓、改止盈止损、平仓和止盈止损触发已在真实账户验证
+
+🆕 **账户回撤监控**
+✅ 账户页新增“可回撤额度”和“危险度”进度条：按 Tradovate 账户模块的爆号线（Drawdown Auto Liq Level）计算，随行情更新，TDD 和 EOD 账户都适用；爆号线已在真实账户核对
+✅ Rithmic 账户，以及 Vest 的 Evaluation、Funded 账户同样显示
+⚠️ Rithmic EOD 账户没有上报爆号线时由程序计算，尚未与券商核对，亏损日之后额度会偏大，请以券商后台或 R | Trader 为准
+
+🛠️ **问题修复**
+✅ 修复带止盈止损的未成交挂单在“全平当前组”时提示“交易请求被拒”：现在只撤入场单，止盈止损由券商随之撤销
+✅ 修复网络较慢时“全平当前组”以 TIMEOUT 失败并跳过后续检查
+✅ 券商服务器在连接时返回 5xx 错误不再要求重新登录，程序自动重试（行情和图表连接同样处理）
+✅ 账户快照较慢时最多等待 60 秒，不再中途放弃后重新请求
+✅ 修复 Windows 版解压后文件修改时间显示为 1980 年
+⚠️ 以上修复已通过模拟环境验证，尚未在真实 Demo 或实盘账户验证
+
+🗑️ **移除**
+🗑️ 删除“核对账户身份”和启动时的“使用前核对”：账户身份变化后程序自动沿用，启动跟单组不再被它拦住
+
+🧾 **日志**
+🧾 导出日志新增：券商拒绝请求的原文和目标订单、全平各步骤结果、日盈亏上限平仓的成交价与触发报价对比、行情和账户连接中断的原因与时长、账户快照耗时和大小
+
+⬆️ **如何更新**
+1️⃣ 软件内打开「设置 → 关于与更新」，点「检查更新」→「立即更新」，软件自动下载、替换并重启，`data` 文件夹保持不变。跟单组运行中不能更新，请先停止
+2️⃣ 没有「立即更新」按钮的旧版本（或更新失败时）点「前往下载」手动更新。Windows：关闭软件，把 zip 解压到旧版 EXE 所在的文件夹（已是 zip 版的，解压到上次解压的位置），运行解压出的 `PropFirmVIP-Tradovate` 文件夹里的 `PropFirmVIP-Tradovate.exe`。**保留 data 文件夹**（建议先备份），连接、跟单组和设置都会保留
+3️⃣ macOS 手动更新：打开 dmg，把程序拖入「应用程序」
+4️⃣ 重新打开后，跟单组处于停止状态，需要手动启动
+
+🔒 **隐私**：除连接的交易平台、版本更新检查和你自己开启的微信推送外，软件不向外发送数据。开启推送后，推送内容（账户名、合约、价格等）会经过并保存在 Server酱 的服务器上。
+
+📋 使用中遇到 bug，请到「冒险岛 DC - 复制软件频道」反馈。感谢 Mind2Money 完成开发 🙏
+📥 下载地址：https://propfirmvip.com/vipcopy
+
+⚠️ **免责声明**：本软件在运行过程中可能因网络不稳定或硬件问题而出错，复制到多个账户会同时放大盈利和亏损。网络中断、订单延迟、拒绝或部分成交、平台变化和程序缺陷都可能使跟随账户与主账户不一致，监控全部账户仍是使用者的责任。
+
+## English
+
+🎉 冒险岛 VIP Copy (PropFirmVIP Tradovate) is now **v2.1.0**! These notes cover everything since v1.8.2, v2.0.0 included.
+
+🚨 **Important: Rithmic copying has had no real testing at all. Use it with caution**
+⚠️ Placing, changing, cancelling and closing orders and position sync have never run on a real Rithmic account, only in the app's own simulation; on a real account only sign-in and reading funds have been tried, on Paper Trading
+⚠️ Orders may be missed or wrong, and positions may fail to close. Do not go straight to live, evaluation or funded accounts; if you must try it, start with Rithmic Test or Paper Trading at a small size and watch the account the whole time
+
+🆕 **New desktop app**
+✅ The app is now cross-platform, for Windows x64 and Apple Silicon macOS, with the same pages, wording and actions as before; the window resizes freely and pages adapt
+✅ Windows downloads are now a zip: extract it and run `PropFirmVIP-Tradovate.exe` inside; extracted into the old exe's folder it keeps using that `data`; macOS installs from a dmg
+✅ The trading engine moved from Node.js to Kotlin and the program no longer contains Node.js; features, operation and the `data` folder stay the same
+⚠️ The new engine uses about 155 MB of memory instead of about 85 MB, and takes about twice as long per copied event (a median of about 4 ms)
+⚠️ The macOS version has not yet been verified on a real Mac with real accounts (new engine, Keychain, browser login, system notifications, market data); this build is not notarized by Apple, so allow its first launch under System Settings → Privacy & Security → Open Anyway
+
+🆕 **One-click update**
+✅ When Settings → About & updates finds a new version, click Update: the app downloads it, checks it, replaces its program files and restarts, and the `data` folder stays as it is; updating is unavailable while a copy group, a live authorization or a flatten task is active
+⚠️ This version itself still needs one manual download; later versions update with the one click. One-click update has not yet been verified on a real Mac
+
+🆕 **Rithmic copying (see the warning above)**
+✅ New Rithmic connections: choose the environment and enter the username and password to sign in directly; the accounts share a group with Tradovate accounts, and the password may be kept encrypted on this computer
+✅ Contracts match by name (MESZ6 is MESZ2026); market, limit and stop orders, entries with a stop and target, modifications, cancels and flattens are copied
+⚠️ No chart, watchlist, Pine data or daily P&L limits yet; standalone OCO orders and cancelling one bracket leg of a pending entry are refused
+
+🆕 **Vest copying (experimental)**
+✅ New Vest web connections: sign in normally in an isolated window, one sign-in lists all your accounts, they copy each other, and every symbol copies with nothing to set
+✅ Two modes: Plain Vest opens Vest's own website and this app copies; BetterVest opens a window with the better-vest extension, which does the copying, while the app only shows the accounts
+⚠️ Keep the sign-in window running while copying; Vest accounts are outside the per-order contract limit, so a large leader order copies in full; they cannot share a group with Tradovate or Rithmic accounts; manual tickets, Webhook orders, chart, watchlist and daily limits are unavailable
+⚠️ Vest's documentation says API trading is unavailable for Funded, Evaluation and Live accounts; opening, changing a TP/SL, closing and a TP/SL triggering have been verified on real accounts
+
+🆕 **Account drawdown monitor**
+✅ The Accounts page now shows the drawdown room and a danger bar, from the Tradovate Accounts module's Drawdown Auto Liq Level; they follow the market, on TDD and EOD accounts alike, and the line has been checked on a real account
+✅ Rithmic accounts show them too, as do Vest Evaluation and Funded accounts
+⚠️ When a Rithmic EOD account reports no line, the app computes one; it has not been checked against the broker and reads too large after a losing day, so go by the broker's dashboard or R | Trader
+
+🛠️ **Fixes**
+✅ Fixed "Flatten this group" reporting a rejected request for resting orders with a target and stop: it now cancels the entry, and the broker cancels the target and stop with it
+✅ Fixed "Flatten this group" failing with TIMEOUT on a slow connection and skipping its remaining checks
+✅ A 5xx error from the broker's server while connecting no longer asks for a new login; the app retries by itself, on quote and chart connections too
+✅ A slow account snapshot is waited for up to 60 seconds instead of being abandoned and requested again
+✅ Fixed unpacked Windows files showing a modified date of 1980
+⚠️ These fixes have passed simulation checks; they have not yet been verified on a real Demo or live account
+
+🗑️ **Removed**
+🗑️ The account identity review and the startup reminder are gone: the app follows a changed identity by itself, and it no longer holds up a group start
+
+🧾 **Log**
+🧾 The exported log now adds the broker's own text and target for a refused request, each flatten step's result, daily-limit close fills against the triggering quote, the cause and length of quote and account stream outages, and each snapshot's wait and size
+
+⬆️ **How to update**
+1️⃣ In the app, open Settings → About & updates, then Check for updates → Update: the app downloads, replaces itself and restarts, and the `data` folder stays as it is. Updating is unavailable while copy groups run; stop them first
+2️⃣ On an older version without the Update button, or after a failed update, use Open download and update by hand. Windows: close the app, extract the zip into the old EXE's folder (with a zip version already, where you extracted it last time) and run `PropFirmVIP-Tradovate.exe` in the `PropFirmVIP-Tradovate` folder it creates. **Keep the data folder** (back it up first); connections, groups and settings are kept
+3️⃣ macOS by hand: open the dmg and move the app to Applications
+4️⃣ After the restart, copy groups stay stopped until you start them
+
+🔒 **Privacy**: apart from the trading platforms you connect, the update check and the WeChat pushes you turn on yourself, the app sends no data anywhere. With pushes on, their content (account names, contracts, prices) passes through and is stored on Server酱's servers.
+
+📋 Report bugs in the 冒险岛 Discord copy-software channel. Thanks to Mind2Money for building it 🙏
+📥 Download: https://propfirmvip.com/vipcopy
+
+⚠️ **Disclaimer**: network or hardware problems can make the software fail, and copying to several accounts magnifies gains and losses alike. Network interruptions, delayed, rejected or partly filled orders, platform changes and program defects can leave followers out of step with the leader; monitoring every account remains the user's responsibility.
+
 ## v2.0.0 (2026-11-05)
 
 ## 简体中文
