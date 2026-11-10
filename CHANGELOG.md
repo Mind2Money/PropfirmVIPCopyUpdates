@@ -1,5 +1,67 @@
 # 更新日志 · Changelog
 
+## v2.2.0 (2026-11-10)
+
+## 简体中文
+
+🎉 冒险岛复制软件 VIP Copy 更新至 **v2.2.0**！
+
+🛠️ **问题修复**
+✅ BetterVest 窗口从第二次打开起扩展被 Edge 停用，现在每次打开都会自动启用
+✅ 电脑已安装 Google Chrome，登录时却提示未找到 Chrome
+
+🆕 **Vest 扩展界面汉化**
+✅ BetterVest 模式的 better-vest 扩展界面改为中文，软件语言为英文时仍是英文原版
+✅ 扩展跟单引擎自己的状态和失败原因、Vest 网页本身保持英文，因为扩展依靠这些英文工作
+⚠️ 汉化版扩展还没在真实账户上完整跑过跟单；遇到异常时，把软件语言改为英文，关闭所有 BetterVest 窗口后重新打开，即可换回英文原版
+
+🆕 **设置里可选登录浏览器**
+✅ 「设置 → 登录浏览器」可选自动、Microsoft Edge 或 Google Chrome，切换后需要在新浏览器里重新登录一次
+✅ BetterVest 窗口始终使用 Edge，因为 Chrome 已不支持加载扩展
+
+⬆️ **如何更新**
+1️⃣ 软件内打开「设置 → 关于与更新」，点「检查更新」→「立即更新」，软件自动下载、替换并重启，`data` 文件夹保持不变。跟单组运行中不能更新，请先停止
+2️⃣ 没有「立即更新」按钮的旧版本（或更新失败时）点「前往下载」手动更新。Windows：关闭软件，把 zip 解压到旧版 EXE 所在的文件夹（已是 zip 版的，解压到上次解压的位置），运行解压出的 `PropFirmVIP-Tradovate` 文件夹里的 `PropFirmVIP-Tradovate.exe`。**保留 data 文件夹**（建议先备份），连接、跟单组和设置都会保留
+3️⃣ macOS 手动更新：打开 dmg，把程序拖入「应用程序」
+4️⃣ 重新打开后，跟单组处于停止状态，需要手动启动
+
+🔒 **隐私**：除连接的交易平台、版本更新检查和你自己开启的微信推送外，软件不向外发送数据。开启推送后，推送内容（账户名、合约、价格等）会经过并保存在 Server酱 的服务器上。
+
+📋 使用中遇到 bug，请到「冒险岛 DC - 复制软件频道」反馈。感谢 Mind2Money 完成开发 🙏
+📥 下载地址：https://propfirmvip.com/vipcopy
+
+⚠️ **免责声明**：本软件在运行过程中可能因网络不稳定或硬件问题而出错，复制到多个账户会同时放大盈利和亏损。网络中断、订单延迟、拒绝或部分成交、平台变化和程序缺陷都可能使跟随账户与主账户不一致，监控全部账户仍是使用者的责任。
+
+## English
+
+🎉 冒险岛 VIP Copy (PropFirmVIP Tradovate) is now **v2.2.0**!
+
+🛠️ **Fixes**
+✅ From its second start Edge turned the extension off in the BetterVest window; the window now turns it on every time
+✅ Signing in said Google Chrome was not found although it was installed
+
+🆕 **The Vest extension in Chinese**
+✅ The better-vest extension in BetterVest mode now shows Chinese; with the app in English it stays the English original
+✅ Its copy engine's own status lines and failure reasons, and Vest's website, stay in English, because the extension relies on those words
+⚠️ The Chinese extension has not yet run a full copy cycle on a real account; if anything looks wrong, switch the app's language to English, close every BetterVest window and open it again to get the English original
+
+🆕 **Choose the sign-in browser in Settings**
+✅ Settings → Sign-in browser offers Automatic, Microsoft Edge or Google Chrome; after a switch, sign in once more in the new browser
+✅ BetterVest windows always use Edge, because Chrome can no longer load an extension
+
+⬆️ **How to update**
+1️⃣ In the app, open Settings → About & updates, then Check for updates → Update: the app downloads, replaces itself and restarts, and the `data` folder stays as it is. Updating is unavailable while copy groups run; stop them first
+2️⃣ On an older version without the Update button, or after a failed update, use Open download and update by hand. Windows: close the app, extract the zip into the old EXE's folder (with a zip version already, where you extracted it last time) and run `PropFirmVIP-Tradovate.exe` in the `PropFirmVIP-Tradovate` folder it creates. **Keep the data folder** (back it up first); connections, groups and settings are kept
+3️⃣ macOS by hand: open the dmg and move the app to Applications
+4️⃣ After the restart, copy groups stay stopped until you start them
+
+🔒 **Privacy**: apart from the trading platforms you connect, the update check and the WeChat pushes you turn on yourself, the app sends no data anywhere. With pushes on, their content (account names, contracts, prices) passes through and is stored on Server酱's servers.
+
+📋 Report bugs in the 冒险岛 Discord copy-software channel. Thanks to Mind2Money for building it 🙏
+📥 Download: https://propfirmvip.com/vipcopy
+
+⚠️ **Disclaimer**: network or hardware problems can make the software fail, and copying to several accounts magnifies gains and losses alike. Network interruptions, delayed, rejected or partly filled orders, platform changes and program defects can leave followers out of step with the leader; monitoring every account remains the user's responsibility.
+
 ## v2.1.0 (2026-11-07)
 
 ## 简体中文
