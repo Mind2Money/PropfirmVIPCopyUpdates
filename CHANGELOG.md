@@ -1,5 +1,83 @@
 # 更新日志 · Changelog
 
+## v2.3.0 (2026-12-01)
+
+## 简体中文
+
+🎉 冒险岛复制软件 VIP Copy 更新至 **v2.3.0**！
+
+📦 **停用 Vest 和 BetterVest**
+✅ 两种旧接入不再维护，程序不再附带或加载 BetterVest 扩展。旧版止盈止损触发后关联多张执行单时的同步问题未修复
+✅ 旧连接设置、账户、跟单组、订单映射和浏览器配置历史仅保留在本机，不再启用，不迁移到官网
+⚠️ 更新不会向 Vest 下单、撤单或平仓。请确认旧工具已停止跟单，在 Vest 官网逐户核对挂单和持仓，再使用官网自带的跟单
+
+🛠️ **跟单与延迟**
+✅ 任意来源模式把一笔入场单并发发往各目标账户，收齐结果后再处理下一笔；并发不保证同价或同时成交
+✅ 跟随账户已有止损时，也能复制主账户后加的止盈限价单和市价减仓单；启用同步平仓时，主账户全平仍会一次性按市价平掉每户余仓
+✅ 券商持仓支持减仓、本地成交记录却不支持时，程序须先排除在途请求和归属不明的成交，才按券商持仓放行并记录差异
+✅ 日志记录暂缓出场的原因及未发就结束的出场单；「订单对照」列出占用持仓的订单
+✅ 同一 Tradovate 登录的账户共享新合约查询；日志记录查询耗时，以及从收到主单到发出首个跟随请求超过 1 秒的延迟
+
+🛠️ **Rithmic 订单与连接**
+⚠️ **仍不建议用 Rithmic 实盘跟单。** 本版跟单修复仅经模拟验证，未在真实 Demo、Paper 或实盘账户验收。停组不等于撤单，请在 R | Trader 逐户核对挂单和持仓
+✅ 分笔止盈止损逐张记录、改撤；关系或数量不明时不做整组改撤。括号单不支持指定的保护有效期时整笔拒绝，不发送
+✅ 平仓时各笔撤单独立发送，一笔无回执不阻塞其余撤单；核实订单终态、成交和剩余持仓后才发平仓单
+✅ 下单后断线或回执丢失，只核对原请求，不因挂单列表缺行重发；累计成交量缺失不算零，迟到回报不覆盖已核实状态
+✅ 登录和重连须三项服务同时在线并核实账户数据；在线核对的快照不触发跟单，缺行不代表已撤单或已空仓
+✅ 主动退出即停止相关跟单组，重登不会自动恢复；并行登录时同一账户只归一个连接，不同系统可用同一用户名
+✅ 任意来源模式不把复制生成的保护单传回原账户；归属不明的暂不复制，独立手动保护单仍可跟随
+
+⬆️ **如何更新**
+1️⃣ 软件内打开「设置 → 关于与更新」，点「检查更新」→「立即更新」，软件自动下载、替换并重启，`data` 文件夹保持不变。跟单组运行中不能更新，请先停止
+2️⃣ 没有「立即更新」按钮的旧版本（或更新失败时）点「前往下载」手动更新。Windows：关闭软件，把 zip 解压到旧版 EXE 所在的文件夹（已是 zip 版的，解压到上次解压的位置），运行解压出的 `PropFirmVIP-Tradovate` 文件夹里的 `PropFirmVIP-Tradovate.exe`。**保留 data 文件夹**（建议先备份），连接、跟单组和设置都会保留
+3️⃣ macOS 手动更新：打开 dmg，把程序拖入「应用程序」
+4️⃣ 重新打开后，跟单组处于停止状态，需要手动启动
+
+🔒 **隐私**：除连接的交易平台、版本更新检查和你自己开启的微信推送外，软件不向外发送数据。开启推送后，推送内容（账户名、合约、价格等）会经过并保存在 Server酱 的服务器上。
+
+📋 使用中遇到 bug，请到「冒险岛 DC - 复制软件频道」反馈。感谢 Mind2Money 完成开发 🙏
+📥 下载地址：https://propfirmvip.com/vipcopy
+
+⚠️ **免责声明**：本软件在运行过程中可能因网络不稳定或硬件问题而出错，复制到多个账户会同时放大盈利和亏损。网络中断、订单延迟、拒绝或部分成交、平台变化和程序缺陷都可能使跟随账户与主账户不一致，监控全部账户仍是使用者的责任。
+
+## English
+
+🎉 冒险岛 VIP Copy (PropFirmVIP Tradovate) is now **v2.3.0**!
+
+📦 **Vest and BetterVest retired**
+✅ Both modes are discontinued; VIP Copy no longer ships or loads the extension. This does not fix the old sync failure when one stop or target triggered multiple orders
+✅ Old settings, accounts, groups, order mappings and browser profiles stay on this computer, inactive. Nothing migrates to Vest
+⚠️ Updating does not place or cancel Vest orders or close positions. Stop the old copier and check each account's working orders and positions on Vest's website before using its built-in copying
+
+🛠️ **Copying and delays**
+✅ Any-source groups send each entry to its targets in parallel, then wait for all results before the next entry. Fill times and prices can still differ
+✅ A working stop no longer blocks a leader's later targets or partial market exits. With flat sync on, a full leader close still closes each follower's remainder once at market
+✅ If only the broker's position supports a reduction, the app can use it once it rules out pending requests and unexplained fills. It logs the discrepancy
+✅ The log records why exits wait and which ended unsent. The order board names the orders reserving the position
+✅ Accounts on one Tradovate login share new contract lookups. The log times those lookups and flags a delay over one second from leader event to first follower request
+
+🛠️ **Rithmic orders and connections**
+⚠️ **Live Rithmic copying is still not recommended.** This release's copy fixes passed simulation only, not tests on real Demo, Paper or live accounts. Stopping a group is not a cancellation: check each account's working orders and positions in R | Trader
+✅ Split stops and targets are tracked, changed and cancelled individually. Group changes require verified links and sizes. Brackets with unsupported protection durations are refused before sending
+✅ A flatten sends cancels independently even if one reply is lost. The exit waits for final order states, fills and the remaining position to be verified
+✅ After a lost reply or disconnect, the app checks the original request. Absence from working orders never justifies resending it. A missing fill total is not zero; late reports cannot undo verified state
+✅ Sync requires three connected services and verified account data at login or reconnect. Refresh snapshots do not trigger copies; missing rows do not prove a cancellation or a flat position
+✅ Signing out stops affected groups; signing back in does not restart them. Concurrent logins cannot claim the same account; different systems can use the same username
+✅ Any-source groups do not copy generated protection back or copy protection of uncertain origin. Independent manual stops and targets remain eligible
+
+⬆️ **How to update**
+1️⃣ In the app, open Settings → About & updates, then Check for updates → Update: the app downloads, replaces itself and restarts, and the `data` folder stays as it is. Updating is unavailable while copy groups run; stop them first
+2️⃣ On an older version without the Update button, or after a failed update, use Open download and update by hand. Windows: close the app, extract the zip into the old EXE's folder (with a zip version already, where you extracted it last time) and run `PropFirmVIP-Tradovate.exe` in the `PropFirmVIP-Tradovate` folder it creates. **Keep the data folder** (back it up first); connections, groups and settings are kept
+3️⃣ macOS by hand: open the dmg and move the app to Applications
+4️⃣ After the restart, copy groups stay stopped until you start them
+
+🔒 **Privacy**: apart from the trading platforms you connect, the update check and the WeChat pushes you turn on yourself, the app sends no data anywhere. With pushes on, their content (account names, contracts, prices) passes through and is stored on Server酱's servers.
+
+📋 Report bugs in the 冒险岛 Discord copy-software channel. Thanks to Mind2Money for building it 🙏
+📥 Download: https://propfirmvip.com/vipcopy
+
+⚠️ **Disclaimer**: network or hardware problems can make the software fail, and copying to several accounts magnifies gains and losses alike. Network interruptions, delayed, rejected or partly filled orders, platform changes and program defects can leave followers out of step with the leader; monitoring every account remains the user's responsibility.
+
 ## v2.2.0 (2026-11-10)
 
 ## 简体中文
